@@ -2,9 +2,6 @@ package com.iope.controlbuy.model.entity;
 
 import jakarta.persistence.*;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-
 @Entity
 @Table
 public class Environment {

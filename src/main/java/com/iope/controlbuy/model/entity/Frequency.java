@@ -1,6 +1,9 @@
 package com.iope.controlbuy.model.entity;
 
 
+import lombok.Getter;
+
+@Getter
 public enum Frequency {
     DAILY("DAILY"),
     WEEKLY("WEEKLY"),
@@ -13,7 +16,4 @@ public enum Frequency {
         this.value = value;
     }
 
-    public String getValue() {
-        return value;
-    }
 }

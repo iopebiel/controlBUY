@@ -16,10 +16,9 @@ public class WishList {
     @Column(nullable = false, length = 200)
     private String product_name;
 
-    @Column(nullable = false)
     private String product_link;
 
-    @Column(nullable = false, precision = 10, scale = 2)
+    @Column(precision = 10, scale = 2)
     private BigDecimal price;
 
     @Column(nullable = false)
