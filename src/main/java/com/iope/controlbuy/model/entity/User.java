@@ -1,14 +1,16 @@
 package com.iope.controlbuy.model.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 
 
 @Entity
 @Table(name="app_user")
 @Getter
 @Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class User {
 
     @Id
@@ -17,7 +19,7 @@ public class User {
 
     @Column(nullable = false)
     private String username;
-    @Column(nullable = false)
+    @Column(name="password_hash", nullable = false)
     private String password;
     @Column(nullable = false)
     private String email;
