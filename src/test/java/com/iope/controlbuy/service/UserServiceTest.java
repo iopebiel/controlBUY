@@ -31,12 +31,15 @@ public class UserServiceTest {
     @Test
     public void shouldLoginUserSuccessfully() {
         User user = createUser();
+        String rawPassword = user.getPassword();
         user.setPassword("encoded_password");
         when(userRepository.findByUsername(user.getUsername())).thenReturn(user);
-        when(passwordEncoder.matches(user.getPassword(), "encoded_password")).thenReturn(true);
+        when(passwordEncoder.matches(rawPassword, "encoded_password")).thenReturn(true);
+        when(jwtService.generateToken(user.getUsername())).thenReturn("token");
 
-        Assertions.assertDoesNotThrow(() -> userService.login(user.getUsername(), user.getPassword()));
-    }
+        var response = userService.login(user.getUsername(), rawPassword);
+        Assertions.assertEquals("token", response.token());
+        Assertions.assertEquals(user.getUsername(), response.username());
 
     @Test
     public void shouldNotLoginUser() {
